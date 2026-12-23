@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayushi ji, ek chhoti si sorry 🥺</title>
+<style>
+  :root { --pink:#ff7fa8; --rose:#ff4f87; --ink:#5c3445; --cream:#fff8fb; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink);
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #ffe1ed 0 10%, transparent 30%),
+                radial-gradient(circle at 85% 80%, #ffe9c9 0 8%, transparent 28%),
+                linear-gradient(135deg,#fff8fb,#fff0f5 55%,#fff9f1);
+    display:grid; place-items:center; padding:24px;
+  }
+  .sparkle { position:fixed; pointer-events:none; opacity:.55; animation:float 7s ease-in-out infinite; }
+  .s1{top:8%;left:8%;font-size:28px}.s2{top:18%;right:9%;font-size:22px;animation-delay:1s}
+  .s3{bottom:12%;left:12%;font-size:24px;animation-delay:2s}.s4{bottom:8%;right:13%;font-size:30px;animation-delay:3s}
+  @keyframes float { 50%{transform:translateY(-18px) rotate(12deg)} }
+  .card {
+    width:min(560px,100%); text-align:center; position:relative; z-index:1;
+    background:rgba(255,255,255,.82); border:1px solid #ffd5e3; border-radius:30px;
+    padding:clamp(25px,6vw,46px); box-shadow:0 22px 70px rgba(190,83,122,.14);
+    backdrop-filter:blur(10px);
+  }
+  .eyebrow { display:inline-block; background:#fff0f5; color:#c64f78; border-radius:99px; padding:8px 15px; font-size:12px; letter-spacing:1.5px; font-weight:800; }
+  .bear { font-size:76px; margin:15px 0 2px; display:inline-block; animation:bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 50%{transform:translateY(-8px) rotate(-4deg)} }
+  h1 { font-family:Georgia,serif; font-size:clamp(30px,7vw,43px); line-height:1.12; margin:12px 0; color:#9d3d62; }
+  .sub { font-size:16px; line-height:1.75; color:#795566; margin:0 auto; max-width:420px; }
+  .note { background:#fff6f9; border:1px dashed #f6a8c2; border-radius:18px; padding:18px 20px; margin:25px 0 20px; line-height:1.8; font-size:16px; }
+  .note strong { color:#c34b76; }
+  .buttons { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:22px; }
+  button { border:0; border-radius:999px; padding:13px 21px; font-weight:800; font-size:14px; cursor:pointer; transition:.2s transform,.2s box-shadow; }
+  button:hover { transform:translateY(-3px); box-shadow:0 8px 18px #d77b9a35; }
+  .primary { color:white; background:linear-gradient(135deg,#ff7fa8,#ef5687); }
+  .soft { color:#a34b6b; background:#fff0f5; border:1px solid #ffd0df; }
+  #reply { min-height:28px; margin:18px 0 0; color:#bd4e77; font-weight:700; }
+  .tiny { margin-top:24px; font-size:12px; color:#b18a99; }
+  .heart { position:fixed; z-index:5; pointer-events:none; animation:rise 2.4s ease-out forwards; font-size:22px; }
+  @keyframes rise { from{transform:translateY(0) scale(.7);opacity:1} to{transform:translateY(-180px) scale(1.5);opacity:0} }
+  .hidden-message { display:none; margin-top:18px; padding:16px; border-radius:16px; background:#fff0f5; animation:pop .35s ease-out; }
+  @keyframes pop { from{transform:scale(.92);opacity:0} to{transform:scale(1);opacity:1} }
+  footer { font-size:13px; color:#a77b8d; margin-top:18px; }
+</style>
+</head>
+<body>
+  <div class="sparkle s1">✦</div><div class="sparkle s2">♡</div>
+  <div class="sparkle s3">✧</div><div class="sparkle s4">♡</div>
+
+  <main class="card">
+    <span class="eyebrow">A VERY SMALL, VERY SINCERE NOTE 💌</span>
+    <div class="bear" aria-label="cute bear">🧸</div>
+    <h1>Ayushi ji…<br>ek sorry sun lo na 🥺</h1>
+    <p class="sub">Kabhi-kabhi intention sahi hota hai, par baat kehne ka tareeka thoda sa galat ho jaata hai.</p>
+
+    <section class="note">
+      <strong>I'm really sorry.</strong><br>
+      Mera bilkul bhi woh matlab nahi tha. Agar meri kisi baat se tumhe bura laga,
+      toh dil se maafi. Aage se dhyaan rakhunga — pakka.
+      <br><br>
+      Ab gussa thoda sa kam kar do na…<br>
+      <strong>maaf kar do, malkin. 🥹</strong>
+    </section>
+
+    <p class="sub">Tumhari smile zyada achhi lagti hai, narazgi nahi. 🌷</p>
+    <div class="buttons">
+      <button class="primary" onclick="forgive()">Theek hai, maaf kiya 💗</button>
+      <button class="soft" onclick="more()">Nahi, aur manao 😌</button>
+    </div>
+    <div id="reply" aria-live="polite"></div>
+    <div class="hidden-message" id="secret">
+      🎀 Thank youuu, malkin! Ab se extra care + zero unnecessary gyaan. Pinky promise! 🤝💞
+    </div>
+    <footer>Made with a little courage, lots of respect & a genuine sorry. ♡</footer>
+  </main>
+
+<script>
+  function hearts(count=14) {
+    const symbols = ["💗","💕","💖","🌸","♡","✨"];
+    for (let i=0;i<count;i++) {
+      const el=document.createElement("span");
+      el.className="heart";
+      el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      el.style.left=(10+Math.random()*80)+"vw";
+      el.style.top=(65+Math.random()*25)+"vh";
+      el.style.animationDelay=(Math.random()*.45)+"s";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3000);
+    }
+  }
+  function forgive() {
+    document.getElementById("reply").textContent="Awww… thank you, Ayushi ji! 🥹💗";
+    document.getElementById("secret").style.display="block";
+    hearts(24);
+  }
+  function more() {
+    const lines=[
+      "Achha ji… ek extra sorry aur ek virtual chocolate 🍫🥺",
+      "Malkin ka order sar aankhon par. Bas ab maan bhi jao naaa 🌷",
+      "Main yahin hoon, cute sa sorry lekar. No arguments, only peace 🕊️"
+    ];
+    const box=document.getElementById("reply");
+    box.textContent=lines[Math.floor(Math.random()*lines.length)];
+    hearts(8);
+  }
+  document.addEventListener("click",e=>{
+    if(e.target.tagName!=="BUTTON" && Math.random()>.45) {
+      const el=document.createElement("span"); el.className="heart"; el.textContent="♡";
+      el.style.left=e.clientX+"px"; el.style.top=e.clientY+"px";
+      document.body.appendChild(el); setTimeout(()=>el.remove(),2500);
+    }
+  });
+</script>
+</body>
+</html>
